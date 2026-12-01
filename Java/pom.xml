@@ -33,6 +33,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+                <configuration>
+                    <argLine>-Xss16m</argLine>
+                </configuration>
             </plugin>
         </plugins>
     </build>
@@ -46,18 +49,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
-    <repositories>
-        <repository>
-            <id>OSGeo</id>
-            <url>https://repo.osgeo.org/repository/release/</url>
-        </repository>
-    </repositories>
     <dependencies>
         <!-- Gryphon brings its own Visitor and Flog transitively; do not pin them here. -->
         <dependency>
             <groupId>com.phasmidsoftware</groupId>
             <artifactId>gryphon_3</artifactId>
-            <version>1.9.0</version>
+            <version>1.16.0</version>
         </dependency>
         <dependency>
             <groupId>com.phasmidsoftware</groupId>
