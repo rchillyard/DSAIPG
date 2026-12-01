@@ -57,7 +57,7 @@ public class IntroSort<X extends Comparable<X>> extends QuickSort_DualPivot<X> {
         //   starting depth equalled the threshold, so the very first terminator call heapsorted
         //   all 20,000 elements.
         // Both answers were correct, which is why no test noticed.
-        // NOTE this never affected the benchmarks. Benchmarks.runBenchmark goes through
+        // NOTE this never affected the benchmarks. BenchmarksTest.runBenchmark goes through
         // mutatingSort, hence sort(X[], boolean), which this method is not on the path of; see
         // terminator's javadoc for why heapSort does not appear in those runs.
         depthThreshold = 2 * floor_lg(Math.max(to - from, 1));
@@ -75,7 +75,7 @@ public class IntroSort<X extends Comparable<X>> extends QuickSort_DualPivot<X> {
      * <p>
      * <b>Why heapSort never shows up in the benchmarks.</b> Not because anything is broken: it is
      * that random input does not come close to the limit. Depths actually reached through
-     * {@code mutatingSort}, which is the entry point {@code Benchmarks} uses, measured
+     * {@code mutatingSort}, which is the entry point {@code BenchmarksTest} uses, measured
      * 2026-09-30:
      * <pre>
      *   input             n         limit 2 lg n   max depth   heapSort calls
