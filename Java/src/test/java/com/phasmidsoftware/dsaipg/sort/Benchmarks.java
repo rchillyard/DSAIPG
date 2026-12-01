@@ -12,10 +12,13 @@ import com.phasmidsoftware.dsaipg.sort.linearithmic.QuickSort_DualPivot;
 import com.phasmidsoftware.dsaipg.util.benchmark.Benchmark;
 import com.phasmidsoftware.dsaipg.util.benchmark.Benchmark_Timer;
 import com.phasmidsoftware.dsaipg.util.config.Config;
+import com.phasmidsoftware.dsaipg.util.general.CancelOnNotImplemented;
 import com.phasmidsoftware.dsaipg.util.general.Utilities;
 import com.phasmidsoftware.dsaipg.util.logging.LazyLogger;
 import org.junit.BeforeClass;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TestRule;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -27,6 +30,18 @@ import java.util.function.Supplier;
  * Keep in mind that we are sorting objects here (Integers). not primitives.
  */
 public class Benchmarks {
+
+    /**
+     * Report an unwritten exercise as skipped rather than failed, as every test class here does.
+     * <p>
+     * This class is easy to miss on two counts, and was: its name ends in neither "Test" nor
+     * "Tests", so Surefire's default includes never run it and CI cannot see the problem, and a
+     * check that looks only at *Test.java files will not look at it either. These six tests reach
+     * {@code Timer.getClock}, which is a student exercise, so without this rule they fail in an
+     * IDE while the Maven build stays green.
+     */
+    @Rule
+    public final TestRule cancelOnNotImplemented = new CancelOnNotImplemented();
 
     @BeforeClass
     public static void setupClass() {
