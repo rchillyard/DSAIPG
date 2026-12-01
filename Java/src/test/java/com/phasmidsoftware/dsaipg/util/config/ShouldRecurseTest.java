@@ -1,6 +1,9 @@
 package com.phasmidsoftware.dsaipg.util.config;
 
+import com.phasmidsoftware.dsaipg.util.general.CancelOnNotImplemented;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TestRule;
 
 import static com.phasmidsoftware.dsaipg.util.config.Config_Benchmark.*;
 import static org.junit.Assert.*;
@@ -12,6 +15,9 @@ import static org.junit.Assert.*;
  * them non-terminating at a cutoff of 1.
  */
 public class ShouldRecurseTest {
+    @Rule
+    public final TestRule cancelOnNotImplemented = new CancelOnNotImplemented();
+
 
     /**
      * The convention: a cutoff of k means ranges of up to k elements stop.
