@@ -28,17 +28,22 @@ import java.util.function.Supplier;
 /**
  * Unit tests which are in fact benchmarks of the various sort methods.
  * Keep in mind that we are sorting objects here (Integers). not primitives.
+ * <p>
+ * Called {@code BenchmarksTest} and not {@code Benchmarks} so that Surefire's default includes
+ * -- Test*, *Test, *TestCase, *Tests -- match it. Under the old name no Maven build had ever
+ * run these six tests, in either repository, and a check for test classes which looked only at
+ * *Test.java files could not see them either. Those two blind spots have the same cause, and
+ * together they are why the class went years without the rule below.
  */
-public class Benchmarks {
+public class BenchmarksTest {
 
     /**
      * Report an unwritten exercise as skipped rather than failed, as every test class here does.
      * <p>
-     * This class is easy to miss on two counts, and was: its name ends in neither "Test" nor
-     * "Tests", so Surefire's default includes never run it and CI cannot see the problem, and a
-     * check that looks only at *Test.java files will not look at it either. These six tests reach
-     * {@code Timer.getClock}, which is a student exercise, so without this rule they fail in an
-     * IDE while the Maven build stays green.
+     * These six tests reach {@code Timer.getClock}, which is a student exercise. Here, where the
+     * solutions live, they run; in the generated student tree they skip until the exercise is
+     * written. Without the rule they would fail there instead, which is what happened between
+     * August and December 2026.
      */
     @Rule
     public final TestRule cancelOnNotImplemented = new CancelOnNotImplemented();
@@ -46,7 +51,7 @@ public class Benchmarks {
     @BeforeClass
     public static void setupClass() {
         try {
-            config = Config.load(Benchmarks.class);
+            config = Config.load(BenchmarksTest.class);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -101,7 +106,13 @@ public class Benchmarks {
         runBenchmark(description, sort, helper);
     }
 
-    public void runBenchmark(String description, Sort<Integer> sort, Helper<Integer> helper) {
+    /**
+     * NOTE private, not public. {@code NoVacuousTestsTest} reads every class Surefire would run
+     * and reports a {@code public void} method with no live annotation, because that is what an
+     * unannotated test looks like. Renaming this class brought it into that scope, and this
+     * helper was the one thing it caught.
+     */
+    private void runBenchmark(String description, Sort<Integer> sort, Helper<Integer> helper) {
         sort.init(N);
         Supplier<Integer[]> supplier = () -> helper.random(Integer.class, Random::nextInt);
         final Benchmark<Integer[]> benchmark = new Benchmark_Timer<>(
@@ -113,7 +124,7 @@ public class Benchmarks {
         logger.info(Utilities.formatDecimal3Places(benchmark.runFromSupplier(supplier, 100)) + " ms");
     }
 
-    final static LazyLogger logger = new LazyLogger(Benchmarks.class);
+    final static LazyLogger logger = new LazyLogger(BenchmarksTest.class);
 
     public static final int N = 2000;
 
