@@ -1,6 +1,9 @@
 package com.phasmidsoftware.dsaipg.util.benchmark;
 
+import com.phasmidsoftware.dsaipg.util.general.CancelOnNotImplemented;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TestRule;
 
 import java.io.FileNotFoundException;
 import java.util.Arrays;
@@ -19,6 +22,9 @@ import static org.junit.Assert.*;
  * nothing caught it because nothing tested this method.
  */
 public class SortBenchmarkHelperTest {
+    @Rule
+    public final TestRule cancelOnNotImplemented = new CancelOnNotImplemented();
+
 
     private static final String RESOURCE = "3000-common-words.txt";
 

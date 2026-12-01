@@ -3,7 +3,10 @@ package com.phasmidsoftware.dsaipg.graphs.gis;
 import com.phasmidsoftware.dsaipg.graphs.undirected.Edge;
 import com.phasmidsoftware.dsaipg.graphs.undirected.Graph_Edges;
 import com.phasmidsoftware.dsaipg.graphs.undirected.Position;
+import com.phasmidsoftware.dsaipg.util.general.CancelOnNotImplemented;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TestRule;
 
 import java.io.File;
 import java.io.IOException;
@@ -22,6 +25,9 @@ import static org.junit.Assert.assertTrue;
  * and a single accented character produced a KML that Google Earth rejects.
  */
 public class KmlTest {
+    @Rule
+    public final TestRule cancelOnNotImplemented = new CancelOnNotImplemented();
+
 
     /**
      * A building name that is unremarkable in Boston and not representable in ASCII.
